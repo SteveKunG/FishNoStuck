@@ -1,1 +1,1 @@
-* Bump recommended NeoForge version to 26.3.0.12-beta
+* Update Internal Mixin and removed unused files

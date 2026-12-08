@@ -14,7 +14,7 @@ import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 
 @Mixin(AbstractSchoolingFish.class)
-public class MixinAbstractSchoolingFish extends WaterAnimal
+class MixinAbstractSchoolingFish extends WaterAnimal
 {
     @Shadow
     AbstractSchoolingFish leader;

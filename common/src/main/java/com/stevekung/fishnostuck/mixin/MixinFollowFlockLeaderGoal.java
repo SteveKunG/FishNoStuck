@@ -10,7 +10,7 @@ import net.minecraft.world.entity.ai.goal.FollowFlockLeaderGoal;
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
 
 @Mixin(FollowFlockLeaderGoal.class)
-public class MixinFollowFlockLeaderGoal
+class MixinFollowFlockLeaderGoal
 {
     /**
      * Before add follower to leader fish, make sure if it is not a leader fish.

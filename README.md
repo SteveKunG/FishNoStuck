@@ -1,9 +1,9 @@
 # FishNoStuck
 A small mod that fixes fish stop moving entirely [MC-182763](https://bugs.mojang.com/browse/MC-182763)
 
-Support with Minecraft 1.17.x-26.3.x for Fabric/NeoForge
+Support with Minecraft 1.16.5 - 26.3.x for Fabric/(Neo)Forge
 
-Download on [Modrinth](https://modrinth.com/mod/fish-no-stuck)/[CurseForge](https://legacy.curseforge.com/minecraft/mc-mods/fish-no-stuck)
+Download on [Modrinth](https://modrinth.com/mod/fish-no-stuck)/[CurseForge](https://www.curseforge.com/minecraft/mc-mods/fish-no-stuck)
 
 ### How it works
 The fish has an AI Goal that scans for the nearest fish, which will randomly select a leader and followers. Then it will let the follower fish follow the leader.
@@ -23,15 +23,14 @@ For Minecraft Bug Report, see: [https://bugs.mojang.com/browse/MC-182763](https:
 - Decreased `schoolSize` from leader fish if the follower fish is getting killed.
 
 ### Performance Impact
-This mod doesn't improve any game performance, or it has very minor impact, especially for fish.
-See [FishNoStuck#1](https://github.com/SteveKunG/FishNoStuck/issues/1) 
+This mod doesn't improve any game performance, or it has very minor impact.
 
 ### Installation
-- Install Fabric Loader/MinecraftForge
+- Install Fabric Loader/(Neo)Forge
 - Copy mod into `mods` folder
 
 ### Backstory
-I was working on [Fish of Thieves](https://github.com/SteveKunG/FishOfThieves) by looking at `FollowFlockLeaderGoal` and figure it out how it works, then convert it to use `Brain` system.
+I was working on [Fish of Thieves](https://www.curseforge.com/minecraft/mc-mods/fish-of-thieves) by looking at `FollowFlockLeaderGoal` and figure it out how it works, then convert it to use `Brain` system.
 
 By display debug data above an entity.
 
