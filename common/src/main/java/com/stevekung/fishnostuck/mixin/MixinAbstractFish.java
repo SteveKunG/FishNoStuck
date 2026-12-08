@@ -8,14 +8,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.stevekung.fishnostuck.RandomStrollGoalAccessor;
+import com.stevekung.fishnostuck.mixin.accessor.RandomStrollGoalAccessor;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
 
 @Mixin(AbstractFish.class)
-public class MixinAbstractFish
+class MixinAbstractFish
 {
     /**
      * Change from {@code EntitySelector.NO_SPECTATORS} to {@code EntitySelector.NO_CREATIVE_OR_SPECTATOR} to make fish only avoid survival players
@@ -35,7 +35,7 @@ public class MixinAbstractFish
         @Inject(method = "<init>*", at = @At("TAIL"))
         private void fishnostuck$setCheckNoActionTimeToFalse(CallbackInfo info)
         {
-            ((RandomStrollGoalAccessor)this).fishnostuck$setCheckNoActionTime(false);
+            ((RandomStrollGoalAccessor) this).fishnostuck$setCheckNoActionTime(false);
         }
     }
 }

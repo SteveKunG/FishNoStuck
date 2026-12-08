@@ -2,15 +2,15 @@ apply from: "https://raw.githubusercontent.com/SteveKunG/GradleScripts/refs/head
 
 loom {
     runs.configureEach {
-        properties project.commonProperties
-        vmArgs project.commonVmArgs
-        vmArgs project.hotswapVmArgs
+        systemProperties.putAll(rootProject.commonProperties)
+        jvmArguments.addAll(rootProject.commonVmArgs)
+        jvmArguments.addAll(rootProject.hotswapVmArgs)
     }
 
     runs {
         client {
             if (project.hasProperty("usernameAndUUID")) {
-                programArgs project.usernameAndUUID
+                programArguments.addAll(rootProject.usernameAndUUID)
             }
         }
     }
@@ -23,10 +23,6 @@ dependencies {
 String fileName = "${archives_base_name}-mc${minecraft_version}"
 List<String> devExcludes = ["**/debug/"]
 
-jar {
-    excludes = devExcludes
-}
-
 shadowJar {
     dependsOn jar
     mainSpec.sourcePaths.clear()       // Remove default source set inclusion
@@ -36,4 +32,8 @@ shadowJar {
     archiveClassifier = "neoforge" + (release_type != "release" ? "-${release_type}" : "")
     archiveVersion = "v${mod_version}"
     archiveBaseName = fileName
+}
+
+jar {
+    excludes = devExcludes
 }
