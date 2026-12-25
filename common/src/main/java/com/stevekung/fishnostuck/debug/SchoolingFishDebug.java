@@ -5,6 +5,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
 
+/**
+ * Development only, excluded from release jars. Call {@link #tick} from the end of {@code AbstractSchoolingFish#tick} to display school data above fish.
+ */
 public class SchoolingFishDebug
 {
     public static final boolean ENABLE = true;

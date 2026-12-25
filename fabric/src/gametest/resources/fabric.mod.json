@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "fishnostuck-gametest",
+  "version": "1.0.0",
+  "name": "Fish No Stuck Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.stevekung.fishnostuck.test.FishNoStuckGameTests"
+    ]
+  },
+  "depends": {
+    "fishnostuck": "*",
+    "fabric-api": "*"
+  }
+}
