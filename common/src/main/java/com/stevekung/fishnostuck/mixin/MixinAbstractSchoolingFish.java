@@ -6,18 +6,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.moulberry.mixinconstraints.annotations.IfDevEnvironment;
-import com.stevekung.fishnostuck.mixin.accessor.AbstractSchoolingFishAccessor;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 
 @Mixin(AbstractSchoolingFish.class)
-class MixinAbstractSchoolingFish extends WaterAnimal
+abstract class MixinAbstractSchoolingFish extends WaterAnimal
 {
     @Shadow
     AbstractSchoolingFish leader;
+
+    @Shadow
+    abstract void stopFollowing();
 
     MixinAbstractSchoolingFish()
     {
@@ -25,27 +25,24 @@ class MixinAbstractSchoolingFish extends WaterAnimal
     }
 
     /**
-     * Decreased {@code schoolSize} from {@code leader} if this fish (follower) is getting killed.
+     * Decreased {@code schoolSize} from {@code leader} if this fish (follower) is removed for any reason (killed, despawned, picked up, unloaded or changed dimension).
      */
     @Override
-    public void remove(Entity.RemovalReason reason)
+    public void onRemoval(Entity.RemovalReason reason)
     {
-        //noinspection ConstantValue
-        if (!this.level().isClientSide() && this.isDeadOrDying() && ((AbstractSchoolingFish) (Object) this).isFollower())
-        {
-            // Check leader is not null again because the leader might be inside an unloaded chunk
-            if (this.leader != null)
-            {
-                ((AbstractSchoolingFishAccessor) this.leader).fishnostuck$removeFollower();
-            }
-        }
-        super.remove(reason);
+        this.stopFollowing();
+        super.onRemoval(reason);
     }
 
-    @IfDevEnvironment
-    @Inject(method = "tick", at = @At("TAIL"))
-    private void fishnostuck$debugTick(CallbackInfo info)
+    /**
+     * The goal can still be stopped after this fish has already left its leader in {@code onRemoval}, vanilla would crash with a null leader.
+     */
+    @Inject(method = "stopFollowing", cancellable = true, at = @At("HEAD"))
+    private void fishnostuck$checkLeaderNotNull(CallbackInfo info)
     {
-        // SchoolingFishDebug.tick(AbstractSchoolingFish.class.cast(this));
+        if (this.leader == null)
+        {
+            info.cancel();
+        }
     }
 }
