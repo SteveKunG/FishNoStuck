@@ -5,9 +5,9 @@ import java.util.function.Predicate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.stevekung.fishnostuck.mixin.accessor.RandomStrollGoalAccessor;
 
 import net.minecraft.world.entity.Entity;
@@ -20,8 +20,8 @@ class MixinAbstractFish
     /**
      * Change from {@code EntitySelector.NO_SPECTATORS} to {@code EntitySelector.NO_CREATIVE_OR_SPECTATOR} to make fish only avoid survival players
      */
-    @Redirect(method = "registerGoals", at = @At(value = "FIELD", target = "net/minecraft/world/entity/EntitySelector.NO_SPECTATORS:Ljava/util/function/Predicate;"))
-    private Predicate<Entity> fishnostuck$changeToNoCreativeAndSpectator()
+    @ModifyExpressionValue(method = "registerGoals", at = @At(value = "FIELD", target = "net/minecraft/world/entity/EntitySelector.NO_SPECTATORS:Ljava/util/function/Predicate;"))
+    private Predicate<Entity> fishnostuck$changeToNoCreativeAndSpectator(Predicate<Entity> original)
     {
         return EntitySelector.NO_CREATIVE_OR_SPECTATOR;
     }
