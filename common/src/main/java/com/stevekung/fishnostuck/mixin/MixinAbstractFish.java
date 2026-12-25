@@ -1,18 +1,16 @@
 package com.stevekung.fishnostuck.mixin;
 
-import java.util.function.Predicate;
-
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.stevekung.fishnostuck.mixin.accessor.RandomStrollGoalAccessor;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.stevekung.fishnostuck.mixin.accessor.RandomStrollGoalAccessor;
-
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.animal.fish.AbstractFish;
+import java.util.function.Predicate;
 
 @Mixin(AbstractFish.class)
 class MixinAbstractFish

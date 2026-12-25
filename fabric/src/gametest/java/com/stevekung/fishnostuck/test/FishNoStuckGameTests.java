@@ -1,9 +1,6 @@
 package com.stevekung.fishnostuck.test;
 
-import java.util.function.Consumer;
-
 import com.stevekung.fishnostuck.mixin.accessor.AbstractSchoolingFishAccessor;
-
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +12,8 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
+
+import java.util.function.Consumer;
 
 public class FishNoStuckGameTests
 {

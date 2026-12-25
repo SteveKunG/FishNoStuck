@@ -1,14 +1,13 @@
 package com.stevekung.fishnostuck.mixin;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.fish.AbstractSchoolingFish;
-import net.minecraft.world.entity.animal.fish.WaterAnimal;
 
 @Mixin(AbstractSchoolingFish.class)
 abstract class MixinAbstractSchoolingFish extends WaterAnimal
