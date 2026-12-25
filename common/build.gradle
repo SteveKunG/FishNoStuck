@@ -3,7 +3,3 @@ apply from: "https://raw.githubusercontent.com/SteveKunG/GradleScripts/refs/head
 tasks.named("shadowJar") {
     enabled = false
 }
-
-dependencies {
-    implementation("com.moulberry:mixinconstraints:${mixin_constraints_version}")
-}

@@ -1,5 +1,12 @@
 apply from: "https://raw.githubusercontent.com/SteveKunG/GradleScripts/refs/heads/v2/architectury/fabric.gradle"
 
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
 loom {
     runs.configureEach {
         systemProperties.putAll(rootProject.commonProperties)
@@ -13,17 +20,26 @@ loom {
                 programArguments.addAll(rootProject.usernameAndUUID)
             }
         }
+        gametest {
+            server()
+            name("Game Test")
+            source(sourceSets.gametest)
+            runDir("build/run/gametest")
+            property("fabric-api.gametest")
+            property("fabric-api.gametest.report-file", file("build/reports/gametest/junit.xml").toString())
+        }
     }
 }
 
 dependencies {
-    include(implementation("com.moulberry:mixinconstraints:${mixin_constraints_version}"))
+    gametestImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_test_version}")
 }
 
 String fileName = "${archives_base_name}-mc${minecraft_version}"
 List<String> devExcludes = ["**/debug/"]
 
 shadowJar {
+    excludes = devExcludes
     dependsOn jar
     mainSpec.sourcePaths.clear()       // Remove default source set inclusion
     from zipTree(jar.archiveFile)     // Unpack jar output (preserves Loom modifications)
@@ -32,8 +48,4 @@ shadowJar {
     archiveClassifier = "fabric" + (release_type != "release" ? "-${release_type}" : "")
     archiveVersion = "v${mod_version}"
     archiveBaseName = fileName
-}
-
-jar {
-    excludes = devExcludes
 }

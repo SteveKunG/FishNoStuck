@@ -16,14 +16,11 @@ loom {
     }
 }
 
-dependencies {
-    include(implementation("com.moulberry:mixinconstraints:${mixin_constraints_version}"))
-}
-
 String fileName = "${archives_base_name}-mc${minecraft_version}"
 List<String> devExcludes = ["**/debug/"]
 
 shadowJar {
+    excludes = devExcludes
     dependsOn jar
     mainSpec.sourcePaths.clear()       // Remove default source set inclusion
     from zipTree(jar.archiveFile)     // Unpack jar output (preserves Loom modifications)
@@ -32,8 +29,4 @@ shadowJar {
     archiveClassifier = "neoforge" + (release_type != "release" ? "-${release_type}" : "")
     archiveVersion = "v${mod_version}"
     archiveBaseName = fileName
-}
-
-jar {
-    excludes = devExcludes
 }

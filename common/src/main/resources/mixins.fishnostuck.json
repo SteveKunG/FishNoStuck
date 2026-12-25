@@ -10,6 +10,7 @@
     "MixinAbstractFish",
     "MixinAbstractFish$MixinFishSwimGoal",
     "MixinAbstractSchoolingFish",
+    "MixinDolphin",
     "MixinFollowFlockLeaderGoal"
   ],
   "injectors": {
