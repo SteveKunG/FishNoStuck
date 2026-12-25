@@ -1,7 +1,7 @@
 # FishNoStuck
 A small mod that fixes fish stop moving entirely [MC-182763](https://bugs.mojang.com/browse/MC-182763)
 
-Support with Minecraft 1.16.5 - 26.3.x for Fabric/(Neo)Forge
+Support with Minecraft 1.16.5 - 26.4.x for Fabric/(Neo)Forge
 
 Download on [Modrinth](https://modrinth.com/mod/fish-no-stuck)/[CurseForge](https://www.curseforge.com/minecraft/mc-mods/fish-no-stuck)
 
@@ -20,7 +20,8 @@ For Minecraft Bug Report, see: [https://bugs.mojang.com/browse/MC-182763](https:
 ### Another fix in this mod is:
 - Check entity predicate by using `EntitySelector.NO_CREATIVE_OR_SPECTATOR` instead of `EntitySelector.NO_SPECTATORS` in avoid entity goal.
 - Set `checkNoActionTime` to `false` in `FishSwimGoal` to fix fish getting stuck at the current position
-- Decreased `schoolSize` from leader fish if the follower fish is getting killed.
+- Decreased `schoolSize` from leader fish if the follower fish is removed (killed, despawned, picked up or unloaded).
+- Set `checkNoActionTime` to `false` in the dolphin's `RandomSwimmingGoal` to reduce dolphins drowning when no players are nearby [MC-306840](https://bugs.mojang.com/browse/MC-306840)
 
 ### Performance Impact
 This mod doesn't improve any game performance, or it has very minor impact.
